@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MamaCare | Register</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+min-height:100vh;
+background:linear-gradient(145deg,#ffd9e8,#ffb6c1);
+overflow-x:hidden;
+}
+
+/* ===== HOME STYLE FLOATING EMOJIS ===== */
+
+.floating-parent{
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+pointer-events:none;
+z-index:0;
+}
+
+.float-item{
+position:absolute;
+opacity:.3;
+font-size:3.2rem;   /* BIG emojis */
+animation:floatAround 12s ease-in-out infinite;
+}
+
+.item1{top:8%;left:4%;}
+.item2{top:15%;left:88%;}
+.item3{top:75%;left:92%;}
+.item4{top:82%;left:6%;}
+.item5{top:45%;left:12%;}
+.item6{top:28%;left:68%;}
+.item7{top:60%;left:45%;}
+.item8{top:88%;left:78%;}
+.item9{top:35%;left:92%;}
+.item10{top:70%;left:18%;}
+
+@keyframes floatAround{
+0%{transform:translate(0,0) rotate(0deg) scale(1);}
+25%{transform:translate(15px,-25px) rotate(5deg) scale(1.05);}
+50%{transform:translate(-10px,-40px) rotate(-3deg) scale(.98);}
+75%{transform:translate(-25px,-15px) rotate(4deg) scale(1.02);}
+100%{transform:translate(0,0) rotate(0deg) scale(1);}
+}
+
+/* ===== HOME STYLE CORNER BLOBS ===== */
+
+.soft-blob{
+position:fixed;
+border-radius:50%;
+background:rgba(255,230,240,.3);
+backdrop-filter:blur(4px);
+animation:blobPulse 8s infinite alternate;
+z-index:0;
+}
+
+.blob-left{
+width:320px;height:320px;
+top:-100px;left:-90px;
+background:radial-gradient(circle at 20% 30%,#ffc0cb,#ffb0c0);
+}
+
+.blob-right{
+width:380px;height:380px;
+bottom:-130px;right:-90px;
+background:radial-gradient(circle at 80% 70%,#ffb8cf,#ffa5b9);
+}
+
+@keyframes blobPulse{
+0%{opacity:.2;transform:scale(1);}
+100%{opacity:.45;transform:scale(1.2);}
+}
+
+/* ===== YOUR ORIGINAL LOGIN CARD (UNCHANGED) ===== */
+
+.site-title{
+font-size:68px;
+font-weight:800;
+margin-top:30px;
+color:#ff1493;
+text-align:center;
+position:relative;
+z-index:5;
+}
+.subtitle{
+margin-top:-10px;
+margin-bottom:10px;
+text-align:center;
+opacity:.8;
+position:relative;
+z-index:5;
+}
+.auth-card{
+margin:20px auto;
+width:920px;
+display:flex;
+background:rgba(255,245,250,.6);
+border-radius:80px;
+box-shadow:0 30px 50px rgba(255,105,135,.35);
+overflow:hidden;
+position:relative;
+z-index:5;
+}
+
+.image-box{width:50%;min-height:400px;}
+.image-box img{width:100%;height:100%;object-fit:cover;}
+
+.form-box{width:50%;padding:50px 45px;}
+
+.form-box h2{
+color:#b13e6e;
+font-size:2.5rem;
+margin-bottom:20px;
+}
+/* INPUT */
+.input-wrapper{
+margin:14px 0;
+position:relative;
+}
+
+.input-icon{
+position:absolute;
+left:16px;
+top:50%;
+transform:translateY(-50%);
+opacity:.5;
+}
+
+input{
+width:100%;
+max-width:420px;      /* ⭐ keeps proper width */
+display:block;
+margin:12px auto;     /* ⭐ center inside card */
+padding:16px 22px 16px 50px;
+border-radius:60px;
+border:1px solid white;
+background:white;
+font-size:1rem;
+box-sizing:border-box;
+}
+
+/* button */
+
+button{
+width:100%;
+padding:16px;
+margin-top:25px;
+border-radius:60px;
+border:none;
+font-size:1.4rem;
+font-weight:700;
+color:white;
+background:linear-gradient(145deg,#ff70a5,#ff1a85);
+cursor:pointer;
+}
+
+/* dark error */
+
+.error-msg{
+color:white;
+background:#8b0000;
+padding:14px;
+border-radius:60px;
+margin-top:22px;
+font-weight:600;
+text-align:center;
+}
+
+/* footer unchanged */
+
+.footer{
+margin-top:40px;
+width:100%;
+text-align:center;
+padding:18px;
+background:#d81b60;     /* DARK PINK */
+color:white;            /* WHITE TEXT */
+font-weight:500;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- FLOATING EMOJIS -->
+<div class="floating-parent">
+<div class="float-item item1">🧸</div>
+<div class="float-item item2">🍼</div>
+<div class="float-item item3">👣</div>
+<div class="float-item item4">🩷</div>
+<div class="float-item item5">👼</div>
+<div class="float-item item6">🌸</div>
+<div class="float-item item7">💤</div>
+<div class="float-item item8">🥰</div>
+<div class="float-item item9">🌼</div>
+<div class="float-item item10">🐣</div>
+</div>
+
+<!-- CORNER BLOBS -->
+<div class="soft-blob blob-left"></div>
+<div class="soft-blob blob-right"></div>
+
+<h1 class="site-title">MamaCare</h1>
+
+
+<div class="auth-card">
+
+<div class="image-box">
+<img src="{{ url_for('static', filename='images/baby-bump.jpg') }}">
+</div>
+
+<div class="form-box">
+
+<h2>🤰 Register</h2>
+
+<form method="POST">
+
+<div class="input-wrapper">
+<span class="input-icon">👤</span>
+<input name="first_name" placeholder="First Name" required>
+</div>
+
+<div class="input-wrapper">
+<span class="input-icon">👥</span>
+<input name="last_name" placeholder="Last Name" required>
+</div>
+
+<div class="input-wrapper">
+<span class="input-icon">💌</span>
+<input name="email" type="email" placeholder="Email" required>
+</div>
+
+<div class="input-wrapper">
+<span class="input-icon">🔏</span>
+<input name="password" type="password" placeholder="Password" required>
+</div>
+
+<button type="submit">Register</button>
+
+</form>
+ <p class="link">
+      Already registered?
+      <a href="{{ url_for('login') }}">Login</a>
+    </p>
+
+    
+    {% if error %}
+      <p class="msg"> {{ error }} </p>
+    {% endif %}
+</div>
+</div>
+
+<footer class="footer">
+ ✨ Because Every Mother Deserves a Safe & Healthy Journey 🤍
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MamaCare | Home</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}">
+
+  <style>
+    /* ================= BLOOM BACKGROUND ================= */
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(145deg, #ffd9e8 0%, #ffb6c1 100%);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Floating Icons */
+    .floating-parent {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .float-item {
+      position: absolute;
+      opacity: 0.3;
+      animation: floatAround 12s ease-in-out infinite;
+      font-size: 2.6rem;
+    }
+
+    .item1 { top: 8%; left: 4%; animation-duration: 14s; }
+    .item2 { top: 15%; left: 88%; animation-duration: 16s; }
+    .item3 { top: 75%; left: 92%; animation-duration: 13s; }
+    .item4 { top: 82%; left: 6%; animation-duration: 18s; }
+    .item5 { top: 45%; left: 12%; animation-duration: 15s; }
+    .item6 { top: 28%; left: 68%; animation-duration: 17s; }
+    .item7 { top: 60%; left: 45%; animation-duration: 19s; }
+    .item8 { top: 88%; left: 78%; animation-duration: 14s; }
+    .item9 { top: 35%; left: 92%; animation-duration: 16s; }
+    .item10 { top: 70%; left: 18%; animation-duration: 15s; }
+
+    @keyframes floatAround {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      25% { transform: translate(15px, -25px) rotate(5deg) scale(1.05); }
+      50% { transform: translate(-10px, -40px) rotate(-3deg) scale(0.98); }
+      75% { transform: translate(-25px, -15px) rotate(4deg) scale(1.02); }
+      100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+    }
+
+    /* Soft Blobs */
+    .soft-blob {
+      position: fixed;
+      border-radius: 50%;
+      background: rgba(255, 230, 240, 0.3);
+      backdrop-filter: blur(4px);
+      animation: blobPulse 8s infinite alternate;
+      z-index: 0;
+    }
+
+    .blob-left {
+      width: 320px;
+      height: 320px;
+      top: -100px;
+      left: -90px;
+      background: radial-gradient(circle at 20% 30%, #ffc0cb, #ffb0c0);
+    }
+    /* ===== LIGHT PINK CARDS ===== */
+
+.card{
+background:#fff0f5;                 /* light pink */
+border-radius:20px;
+padding:25px;
+box-shadow:0 10px 25px rgba(255,105,135,.15);
+border:1px solid rgba(255,182,193,.35);
+}
+
+/* optional nicer hover */
+.card:hover{
+transform:translateY(-5px);
+box-shadow:0 20px 35px rgba(255,105,135,.25);
+transition:.3s;
+}
+    .blob-right {
+      width: 380px;
+      height: 380px;
+      bottom: -130px;
+      right: -90px;
+      background: radial-gradient(circle at 80% 70%, #ffb8cf, #ffa5b9);
+    }
+
+    @keyframes blobPulse {
+      0% { opacity: 0.2; transform: scale(1); }
+      100% { opacity: 0.45; transform: scale(1.2); }
+    }
+
+    /* Make sure sections DO NOT block animation */
+    .hero,
+    .description,
+    .features {
+      background: transparent !important;
+    }
+
+    /* Keep layout above animation */
+    .navbar,
+    .hero,
+    .description,
+    .features,
+    .footer {
+      position: relative;
+      z-index: 5;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- 🌸 Floating Background -->
+<div class="floating-parent">
+  <div class="float-item item1">🧸</div>
+  <div class="float-item item2">🍼</div>
+  <div class="float-item item3">👣</div>
+  <div class="float-item item4">🩷</div>
+  <div class="float-item item5">👼</div>
+  <div class="float-item item6">🌸</div>
+  <div class="float-item item7">💤</div>
+  <div class="float-item item8">🥰</div>
+  <div class="float-item item9">🌼</div>
+  <div class="float-item item10">🐣</div>
+</div>
+
+<div class="soft-blob blob-left"></div>
+<div class="soft-blob blob-right"></div>
+
+<!-- 🌸 NAVBAR -->
+<nav class="navbar">
+  <div class="logo">🤍 MamaCare</div>
+
+  <ul class="menu">
+    <li><a href="/home" class="nav-link active">Home</a></li>
+    <li><a href="/history" class="nav-link">Health Status</a></li>
+    <li><a href="/assessment" class="nav-link">Assessment</a></li>
+    <li class="logout" onclick="location.href='/logout'">Sign Out</li>
+  </ul>
+</nav>
+
+<!-- 🌼 HERO SECTION -->
+<section class="hero">
+  <div class="hero-text">
+    <h1 class="main-title">
+      🌸Welcome to a Healthier, Happier Maternity Journey🌸
+    </h1>
+    <p>
+      🤰 Pregnancy is one of the most beautiful and transformative phases in a woman’s life.
+      MamaCare gently supports expecting mothers with 🩺 weekly health monitoring,
+      ⚠️ early risk detection, and 🌿 holistic wellness guidance—making maternity
+      safer, calmer, and more joyful 🤍.
+    </p>
+  </div>
+
+  <div class="hero-image">
+    <img src="{{ url_for('static', filename='images/baby-bump.jpg') }}"
+         alt="Pregnancy care">
+  </div>
+</section>
+
+<!-- 💕 PLATFORM DESCRIPTION -->
+<section class="description">
+  <p>
+    💖 We believe maternity becomes more empowering when health is cared for
+    consistently and wisely. MamaCare helps mothers 🧠 assess health risks,
+    📖 stay informed, and 🌼 feel confident throughout every stage of pregnancy.
+  </p>
+</section>
+
+<!-- ✨ FEATURES -->
+<section class="features">
+  <h2>✨ What Our Platform Offers ✨</h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>🩺 Vital Health Assessment</h3>
+      <p>
+        Monitor essential pregnancy vitals such as blood pressure, blood sugar,
+        body temperature, BMI, and heart rate 📊 to understand weekly health status.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>🤖 Smart Risk Prediction</h3>
+      <p>
+        Intelligent analysis of your vitals helps detect early signs of
+        pregnancy-related risks ⚠️—supporting preventive and timely care.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>🥗 Nutrition Support</h3>
+      <p>
+        Receive trimester-specific, pregnancy-friendly dietary guidance 🥦
+        to promote healthy fetal growth and maternal wellness 🤍.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>🧘‍♀️ Yoga & Wellness</h3>
+      <p>
+        Explore safe prenatal yoga asanas 🧘‍♀️ and breathing techniques 🌬️
+        to reduce stress, improve flexibility, and prepare for childbirth.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>📊 Weekly Health Tracker</h3>
+      <p>
+        Track your health progress week by week 📅, visualize trends 📈,
+        and securely share reports with healthcare professionals 👩‍⚕️.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- 🌷 FOOTER -->
+<footer class="footer">
+  ✨ Because every mother deserves a safe, healthy, and beautiful maternity journey 🤍
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

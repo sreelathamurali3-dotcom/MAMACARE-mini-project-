@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Diet Recommendation | MamaCare</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}">
+
+  <!-- ===== PAGE-SPECIFIC STYLES ===== -->
+  <style>
+
+    /* ================= SAME BLOOM BACKGROUND ================= */
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(145deg, #ffd9e8 0%, #ffb6c1 100%);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Floating Layer */
+    .floating-parent {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .float-item {
+      position: absolute;
+      opacity: 0.3;
+      animation: floatAround 12s ease-in-out infinite;
+      font-size: 2.6rem;
+    }
+
+    .item1 { top: 8%; left: 4%; animation-duration: 14s; }
+    .item2 { top: 15%; left: 88%; animation-duration: 16s; }
+    .item3 { top: 75%; left: 92%; animation-duration: 13s; }
+    .item4 { top: 82%; left: 6%; animation-duration: 18s; }
+    .item5 { top: 45%; left: 12%; animation-duration: 15s; }
+    .item6 { top: 28%; left: 68%; animation-duration: 17s; }
+    .item7 { top: 60%; left: 45%; animation-duration: 19s; }
+    .item8 { top: 88%; left: 78%; animation-duration: 14s; }
+    .item9 { top: 35%; left: 92%; animation-duration: 16s; }
+    .item10{ top: 70%; left: 18%; animation-duration: 15s; }
+
+    @keyframes floatAround {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      25% { transform: translate(15px, -25px) rotate(5deg) scale(1.05); }
+      50% { transform: translate(-10px, -40px) rotate(-3deg) scale(0.98); }
+      75% { transform: translate(-25px, -15px) rotate(4deg) scale(1.02); }
+      100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+    }
+
+    /* Soft Glow Blobs */
+    .soft-blob {
+      position: fixed;
+      border-radius: 50%;
+      background: rgba(255, 230, 240, 0.3);
+      backdrop-filter: blur(4px);
+      animation: blobPulse 8s infinite alternate;
+      z-index: 0;
+    }
+
+    .blob-left {
+      width: 320px;
+      height: 320px;
+      top: -100px;
+      left: -90px;
+      background: radial-gradient(circle at 20% 30%, #ffc0cb, #ffb0c0);
+    }
+
+    .blob-right {
+      width: 380px;
+      height: 380px;
+      bottom: -130px;
+      right: -90px;
+      background: radial-gradient(circle at 80% 70%, #ffb8cf, #ffa5b9);
+    }
+
+    @keyframes blobPulse {
+      0% { opacity: 0.2; transform: scale(1); }
+      100% { opacity: 0.45; transform: scale(1.2); }
+    }
+
+    /* Keep content above background */
+    .navbar,
+    .recommendation-container,
+    .footer,
+    .page-title {
+      position: relative;
+      z-index: 5;
+    }
+
+    /* ===== YOUR ORIGINAL PAGE STYLES (UNCHANGED) ===== */
+
+    .recommendation-container {
+        display: grid;
+        grid-template-columns: 2.4fr 1.4fr;
+        gap: 50px;
+        width: 100%;
+        max-width: none;
+        margin: 40px 0;
+        padding: 0 80px;
+        align-items: start;
+    }
+
+    .recommendation-card {
+        background: #ffffff;
+        padding: 42px 46px;
+        border-radius: 22px;
+        box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+        width: 100%;
+    }
+
+    .recommendation-card h2 {
+        color: #c2185b;
+        font-size: 24px;
+        margin-bottom: 14px;
+    }
+
+    .diet-subtitle {
+        font-size: 18px;
+        margin-top: 26px;
+        margin-bottom: 16px;
+        color: #333;
+    }
+
+    .vital-block {
+        margin-bottom: 26px;
+        padding: 22px 24px;
+        background: #fff6fa;
+        border-left: 6px solid #d81b60;
+        border-radius: 14px;
+    }
+
+    .vital-block pre {
+        margin: 0;
+        white-space: pre-wrap;
+        font-family: inherit;
+        font-size: 15px;
+        line-height: 1.8;
+        color: #222;
+    }
+
+    .diet-image {
+        position: sticky;
+        top: 120px;
+        height: calc(100vh - 160px);
+        min-height: 420px;
+        max-height: 760px;
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: 0 16px 40px rgba(0,0,0,0.15);
+    }
+
+    .diet-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .page-title {
+        text-align: center;
+        margin: 30px 0;
+        font-size: 28px;
+    }
+
+    @media (max-width: 900px) {
+        .recommendation-container {
+            grid-template-columns: 1fr;
+            padding: 0 20px;
+        }
+
+        .diet-image {
+            position: relative;
+            height: 300px;
+            min-height: unset;
+            max-height: unset;
+            top: 0;
+        }
+    }
+    /* ===== LIGHT PINK DIET PAGE CARDS ===== */
+
+/* main diet content card */
+.recommendation-card{
+background:#fff0f5;                 /* ⭐ light pink */
+padding:42px 46px;
+border-radius:22px;
+box-shadow:0 15px 35px rgba(255,105,135,.18);
+border:1px solid rgba(255,182,193,.35);
+}
+
+/* the small recommendation blocks */
+.vital-block{
+margin-bottom:26px;
+padding:22px 24px;
+background:#ffe6f1;                /* softer inner pink */
+border-left:6px solid #d81b60;
+border-radius:14px;
+}
+
+/* optional nicer heading */
+.recommendation-card h2{
+color:#b13e6e;
+}
+
+  </style>
+</head>
+
+<body>
+
+<!-- ===== FLOATING BACKGROUND ELEMENTS ===== -->
+<div class="floating-parent">
+  <div class="float-item item1">🧸</div>
+  <div class="float-item item2">🍼</div>
+  <div class="float-item item3">👣</div>
+  <div class="float-item item4">🩷</div>
+  <div class="float-item item5">👼</div>
+  <div class="float-item item6">🌸</div>
+  <div class="float-item item7">💤</div>
+  <div class="float-item item8">🥰</div>
+  <div class="float-item item9">🌼</div>
+  <div class="float-item item10">🐣</div>
+</div>
+
+<div class="soft-blob blob-left"></div>
+<div class="soft-blob blob-right"></div>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar">
+  <div class="logo">🤍 MamaCare</div>
+  <ul class="menu">
+    <li onclick="location.href='/home'">Home</li>
+    <li onclick="location.href='/history'">Health Status</li>
+    <li onclick="location.href='/assessment'">Assessment</li>
+    <li class="logout" onclick="location.href='/logout'">Sign Out</li>
+  </ul>
+</nav>
+
+<h1 class="page-title">Diet Recommendation</h1>
+
+<div class="recommendation-container">
+
+  <div class="recommendation-card">
+
+    <h2>Personalized Pregnancy Diet Plan</h2>
+
+    <h3 class="diet-subtitle">
+      Trimester: {{ trimester }}
+    </h3>
+
+    <h3 class="diet-subtitle">
+      Diet Based on Your Health Vitals
+    </h3>
+
+    {% for rec in diet_plan["Vital-based Recommendations"] %}
+      <div class="vital-block">
+        <pre>{{ rec }}</pre>
+      </div>
+    {% endfor %}
+
+    <button class="back-btn" onclick="location.href='/result'">
+      ← Back to Result
+    </button>
+
+  </div>
+
+  <div class="diet-image">
+    <img src="{{ url_for('static', filename='images/diet-chart.jpg') }}"
+         alt="Pregnancy Diet Image"
+         class="diet-img">
+  </div>
+
+</div>
+
+<footer class="footer">
+  ✨ Because every mother deserves a safe, healthy, and beautiful maternity journey🤍
+</footer>
+
+</body>
+</html>

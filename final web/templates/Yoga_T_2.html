@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Second Trimester Yoga | MamaCare</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}">
+
+  <style>
+    /* ===== BLOOM BACKGROUND ===== */
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(145deg, #ffd9e8 0%, #ffb6c1 100%);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .floating-parent {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .float-item {
+      position: absolute;
+      opacity: 0.3;
+      animation: floatAround 12s ease-in-out infinite;
+      font-size: 2.6rem;
+    }
+
+    .item1 { top: 8%; left: 4%; animation-duration: 14s; }
+    .item2 { top: 15%; left: 88%; animation-duration: 16s; }
+    .item3 { top: 75%; left: 92%; animation-duration: 13s; }
+    .item4 { top: 82%; left: 6%; animation-duration: 18s; }
+    .item5 { top: 45%; left: 12%; animation-duration: 15s; }
+    .item6 { top: 28%; left: 68%; animation-duration: 17s; }
+    .item7 { top: 60%; left: 45%; animation-duration: 19s; }
+    .item8 { top: 88%; left: 78%; animation-duration: 14s; }
+    .item9 { top: 35%; left: 92%; animation-duration: 16s; }
+    .item10 { top: 70%; left: 18%; animation-duration: 15s; }
+
+    @keyframes floatAround {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      25% { transform: translate(15px, -25px) rotate(5deg) scale(1.05); }
+      50% { transform: translate(-10px, -40px) rotate(-3deg) scale(0.98); }
+      75% { transform: translate(-25px, -15px) rotate(4deg) scale(1.02); }
+      100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+    }
+
+    .soft-blob {
+      position: fixed;
+      border-radius: 50%;
+      background: rgba(255, 230, 240, 0.3);
+      backdrop-filter: blur(4px);
+      animation: blobPulse 8s infinite alternate;
+      z-index: 0;
+    }
+
+    .blob-left {
+      width: 320px;
+      height: 320px;
+      top: -100px;
+      left: -90px;
+      background: radial-gradient(circle at 20% 30%, #ffc0cb, #ffb0c0);
+    }
+
+    .blob-right {
+      width: 380px;
+      height: 380px;
+      bottom: -130px;
+      right: -90px;
+      background: radial-gradient(circle at 80% 70%, #ffb8cf, #ffa5b9);
+    }
+
+    @keyframes blobPulse {
+      0% { opacity: 0.2; transform: scale(1); }
+      100% { opacity: 0.45; transform: scale(1.2); }
+    }
+
+    /* Keep content above background */
+    .navbar,
+    .trimester {
+      position: relative;
+      z-index: 5;
+    }
+    /* ===== LIGHT PINK YOGA CARDS ===== */
+
+.asana-card{
+display:flex;
+gap:30px;
+margin:35px auto;
+padding:30px;
+border-radius:30px;
+background:#fff0f5;                       /* ⭐ light pink */
+box-shadow:0 15px 35px rgba(255,105,135,.18);
+border:1px solid rgba(255,182,193,.35);
+width:min(1100px,92%);
+}
+
+/* image styling */
+.yoga-img{
+width:260px;
+border-radius:20px;
+object-fit:cover;
+}
+
+/* text block */
+.asana-content{
+flex:1;
+}
+
+/* nicer headings */
+.asana-content h2{
+color:#b13e6e;
+margin-bottom:10px;
+}
+
+/* mobile responsive */
+@media(max-width:900px){
+.asana-card{
+flex-direction:column;
+align-items:center;
+text-align:left;
+}
+.yoga-img{
+width:100%;
+max-width:420px;
+}
+}
+
+  </style>
+</head>
+
+<body>
+
+<!-- Floating Background -->
+<div class="floating-parent">
+  <div class="float-item item1">🧸</div>
+  <div class="float-item item2">🍼</div>
+  <div class="float-item item3">👣</div>
+  <div class="float-item item4">🩷</div>
+  <div class="float-item item5">👼</div>
+  <div class="float-item item6">🌸</div>
+  <div class="float-item item7">💤</div>
+  <div class="float-item item8">🥰</div>
+  <div class="float-item item9">🌼</div>
+  <div class="float-item item10">🐣</div>
+</div>
+
+<div class="soft-blob blob-left"></div>
+<div class="soft-blob blob-right"></div>
+
+<nav class="navbar">
+  <div class="logo">🤍 MamaCare</div>
+  <ul class="menu">
+    <li onclick="location.href='/home'">Home</li>
+    <li onclick="location.href='/history'">Health Status</li>
+    <li class="logout" onclick="location.href='/logout'">Sign Out</li>
+  </ul>
+</nav>
+
+<section class="trimester">
+  <h1>Second Trimester (Weeks 13–27)</h1>
+  <p class="intro">
+    Energy levels improve and morning sickness usually subsides. This is the safest and most comfortable time to deepen your pregnancy and yoga journey.
+  </p>
+
+  <!-- ASANA CARD -->
+  <div class="asana-card">
+    <img src="{{ url_for('static', filename='Yoga/2/badda konasa.JPG') }}" alt="Baddha Konasana"class="yoga-img">
+    <div class="asana-content">
+      <h2>1. Baddha Konasana (Butterfly Pose)</h2>
+
+      <h3>Benefits</h3>
+      <ul>
+        <li>Opens hips and thighs</li>
+        <li>Improves pelvic circulation</li>
+        <li>Reduces back discomfort</li>
+        <li>Prepares hips for childbirth</li>
+      </ul>
+
+      <h3>Steps</h3>
+      <ol>
+        <li>Sit with spine tall</li>
+        <li>Bring soles of feet together</li>
+        <li>Hold ankles gently</li>
+        <li>Relax knees downward</li>
+        <li>Stay for 1–3 minutes</li>
+      </ol>
+
+      <h3>Modifications</h3>
+      <ul>
+        <li>Use cushions under knees</li>
+        <li>Sit on folded blanket</li>
+      </ul>
+    </div>
+  </div>
+  <!-- ASANA CARD -->
+  <div class="asana-card">
+    <img src="{{ url_for('static', filename='Yoga/2/supta.JPG') }}" alt="Reclining Butterfly Pose"class="yoga-img">
+    <div class="asana-content">
+      <h2>2.Supta Baddha Konasana (Reclining Butterfly Pose)</h2>
+
+      <h3>Benefits</h3>
+      <ul>
+        <li>Deeply relaxes the body and nervous system</li>
+        <li>Reduces swelling and fatigue</li>
+        <li>Improves circulation to pelvic region</li>
+        <li>Encourages emotional calm</li>
+      </ul>
+
+      <h3>Step-by-Step Instructions</h3>
+      <ol>
+        <li>Sit with soles of feet together in Baddha Konasana.</li>
+
+        <li>Place a bolster or cushions behind you lengthwise.</li>
+
+        <li>Slowly recline back onto the support.</li>
+
+        <li>Keep knees supported with blocks or pillows.</li>
+
+        <li>Rest arms beside the body or on the belly.</li>
+
+        <li>Keep chest open and breathing natural.</li>
+
+        <li>Stay for 3–5 minutes.</li>
+      </ol>
+
+      <h3>Modifications</h3>
+      <ul>
+        <li>Keep torso slightly elevated to avoid lying flat</li>
+
+        <li>Use additional pillows for full comfort</li>
+
+        <li>Exit slowly by rolling to one side</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ASANA CARD -->
+  <div class="asana-card">
+   <img src="{{ url_for('static', filename='Yoga/2/Vrikshasana.JPG') }}" alt="Vrikshasana" class="yoga-img">
+    <div class="asana-content">
+      <h2>3.Vrikshasana (Tree Pose)</h2>
+
+      <h3>Benefits</h3>
+      <ul>
+        <li>Improves balance and concentration</li>
+
+        <li>Strengthens legs and ankles</li>
+
+        <li>Encourages mental focus and calm</li>
+
+        <li>Builds confidence in changing body balance</li>
+      </ul>
+
+      <h3>Steps</h3>
+      <ol>
+        <li>Begin in Tadasana.</li>
+
+        <li>Shift weight onto left foot.</li>
+
+        <li>Place right foot on ankle or calf of standing leg.</li>
+
+        <li>Avoid placing foot directly on knee.</li>
+
+        <li>Keep pelvis neutral and spine upright.</li>
+
+        <li>Hands may rest at heart or on hips.</li>
+
+        <li>Hold for 5–10 breaths, then switch sides.</li>
+      </ol>
+
+      <h3>Modifications</h3>
+      <ul>
+        
+        <li>Use wall or chair for support</li>
+
+        <li>Keep toes on the floor if balance is limited</li>
+
+        <li>Practice shorter holds</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ASANA CARD -->
+  <div class="asana-card">
+   <img src="{{ url_for('static', filename='Yoga/2/setu bandasana.JPG') }}" alt="Supported Bridge Pose" class="yoga-img">
+    <div class="asana-content">
+      <h2>4. Setu Bandhasana (Supported Bridge Pose)</h2>
+
+      <h3>Benefits</h3>
+      <ul>
+       <li>Relieves lower back and hip discomfort</li>
+
+        <li>Opens chest and shoulders</li>
+
+        <li>Improves circulation</li>
+
+        <li>Reduces fatigue</li>
+      </ul>
+
+      <h3>Steps</h3>
+      <ol>
+        <li>Lie on back with knees bent and feet hip-width apart.</li>
+
+        <li>Press feet into the mat and lift hips slightly.</li>
+
+        <li>Place a block or bolster under sacrum.</li>
+
+        <li>Rest hips onto support gently.</li>
+
+        <li>Keep shoulders relaxed and chest open.</li>
+
+        <li>Breathe slowly for 30–60 seconds.</li>
+
+        <li>Lower hips slowly before removing support.</li>
+      </ol>
+
+      <h3>Modifications</h3>
+      <ul>
+        <li>Keep support low</li>
+
+        <li>Avoid holding breath</li>
+
+        <li>Turn to side when coming out</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ASANA CARD -->
+  <div class="asana-card">
+    <img src="{{ url_for('static', filename='Yoga/2/Malasana.JPG') }}" alt="Garland Pose" class="yoga-img">
+    <div class="asana-content">
+      <h2>5. Malasana (Garland Pose)</h2>
+
+      <h3>Benefits</h3>
+      <ul>
+        <li>Opens pelvis and hips</li>
+
+        <li>Strengthens legs</li>
+
+        <li>Encourages optimal fetal positioning</li>
+
+        <li>Prepares body for labor</li>
+
+
+
+      </ul>
+
+      <h3>Steps</h3>
+      <ol>
+        <li>Stand with feet wider than hips.</li>
+
+        <li>Turn toes slightly outward.</li>
+
+        <li>Bend knees and lower hips toward squat.</li>
+
+        <li>Keep spine tall and chest lifted.</li>
+
+        <li>Bring hands to prayer position.</li>
+
+        <li>Use elbows to gently open knees.</li>
+
+        <li>Stay for 5–10 breaths.</li>
+      </ol>
+
+      <h3>Modification</h3>
+      <ul><li>Sit on block or rolled blanket</li>
+
+        <li>Use wall or chair support</li>
+
+        <li>Do not force depth</li></ul>
+    </div>
+  </div>
+
+  <!-- NOTE -->
+  <div class="trimester-note">
+    <strong>NOTE:</strong>
+    Avoid: Lying on the stomach, strong abdominal compressions, rapid breathing like Kapalabhati.
+  </div>
+  <!-- BACK BUTTON -->
+<div style="text-align: center; margin: 30px 0;">
+  <button class="back-btn" onclick="location.href='/result'">
+    ⬅ Back to Result
+  </button>
+</div>
+
+
+</section>
+
+</body>
+</html>
